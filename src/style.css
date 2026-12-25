@@ -7,3 +7,16 @@
 .visual-timer{font-size:22px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#668f70}
 
 .source-note{text-align:center;font-size:10px;color:#a5b1a5;line-height:1.7;margin:9px 0 0}
+.technique{margin-top:15px;padding:13px 14px 11px;border:1px solid #e0eadc;border-radius:14px;background:#f8fbf5}.technique-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#6a876f;font-size:10px;font-weight:600}.technique-heading span+span{color:#9aae9c;font-size:9px;font-weight:400}.technique svg{display:block;width:100%;height:132px;margin:2px auto 0}.detail-label{font:500 9px 'Noto Sans SC',sans-serif;fill:#8ba190}.detail-angle{font:600 11px 'DM Sans',sans-serif;fill:#769c7c}.detail-brush{animation-play-state:paused}.bass-motion{animation:modified-bass var(--brush-step,4s) ease-in-out infinite;animation-delay:var(--brush-phase,0s);animation-play-state:paused}.bite-motion{animation:bite-brush .8s ease-in-out infinite alternate;animation-play-state:paused}.technique.is-playing .detail-brush{animation-play-state:running}@keyframes modified-bass{0%,32%{transform:translate(0,0)}4%,12%,20%,28%{transform:translate(-1.5px,0)}8%,16%,24%{transform:translate(1.5px,0)}55%{transform:translate(0,18px)}70%{transform:translate(6px,18px)}90%{transform:translate(6px,0)}100%{transform:translate(0,0)}}@keyframes bite-brush{from{transform:translateX(-4px)}to{transform:translateX(4px)}}.technique-steps{margin:0;text-align:center;color:#718c76;font-size:10px;line-height:1.6}.front-tip{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e4eee2;font-size:10px;line-height:1.5;color:#718c76}.front-tip strong{font-weight:600;color:#52755a}.front-tip-icon{width:24px;height:24px;display:grid;place-items:center;flex:none;background:#e6f0e3;color:#6f9a79;border-radius:8px;font-size:16px}@media(prefers-reduced-motion:reduce){.detail-brush{animation:none!important}}
+
+/* Move between positions only after the current small brushing motion finishes. */
+.manual-track{animation:manual-positions var(--surface-duration,10s) linear infinite;animation-delay:var(--brush-phase,0s);animation-play-state:paused}
+.manual-track.backward{animation-direction:reverse}
+.manual-brushing{animation-delay:var(--brush-phase,0s);animation-play-state:paused}
+.manual-gum{animation-name:manual-gum-action;animation-duration:var(--brush-step,2.5s);animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.manual-biting{animation-name:manual-bite-action;animation-duration:.8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.is-playing .manual-track,.is-playing .manual-brushing{animation-play-state:running}
+@keyframes manual-positions{0%,23%{transform:translateX(-57px)}25%,48%{transform:translateX(-19px)}50%,73%{transform:translateX(19px)}75%,100%{transform:translateX(57px)}}
+@keyframes manual-gum-action{0%,32%{transform:translate(0,0)}4%,12%,20%,28%{transform:translate(-1px,0)}8%,16%,24%{transform:translate(1px,0)}55%{transform:translate(0,-7px)}70%{transform:translate(3px,-7px)}90%{transform:translate(3px,0)}100%{transform:translate(0,0)}}
+@keyframes manual-bite-action{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.manual-track,.manual-brushing{animation:none!important}}
