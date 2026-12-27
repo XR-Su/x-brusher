@@ -90,7 +90,7 @@ function teethDiagram(areaIndex: number, surfaceIndex: number) {
     <path d="M45 243 Q210 283 375 243 L375 202 Q210 228 45 202Z" fill="url(#gum)"/>
     ${toothMarkup}
     <path d="M57 160 H363" class="mouth-divider"/>
-    ${settings.brush === 'electric' ? `<g transform="translate(${brushX} ${brushY}) rotate(${angle}) scale(1 ${flipBristles ? -1 : 1})"><g class="brush-moving electric">
+    ${settings.brush === 'electric' ? `<g transform="translate(${brushX} ${brushY}) rotate(${angle}) scale(1 ${flipBristles ? -1 : 1})"><g class="brush-moving electric ${upper ? '' : 'backward'}">
       <path d="M-33 0h66v11h-66z" fill="#fff" stroke="#6d9479" stroke-width="2" rx="5"/>
       <path d="M-29-10v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10" stroke="#83b898" stroke-width="3" stroke-linecap="round"/>
       <path d="M33 2h37q12 0 12 5t-12 5H33Z" fill="#729d80" stroke="#6d9479" stroke-width="2"/>
